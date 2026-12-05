@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>أورورا | AURORA Entertainment Network</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#081433;--nv:#0d1f4d;--card:#12285e;--lt:#1b3a7a;--gold:#d4af37;--g2:#f3dc8a;--tx:#e8edf8;--mu:#9fb0d3;--ln:rgba(212,175,55,.3);--pk:#ffb7d5;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;font-family:Cairo,system-ui,sans-serif}
+body{background:var(--bg);color:var(--tx);font-size:14px;line-height:1.7;overflow-x:hidden}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;justify-content:space-between;align-items:center;padding:10px 5vw;background:var(--nv);border-bottom:1px solid var(--ln)}
+.logo{font-weight:700;font-size:17px;letter-spacing:.12em;color:var(--gold);text-decoration:none}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{color:var(--tx);text-decoration:none;font-size:12.5px;padding:5px 11px;border:1px solid transparent;border-radius:6px}
+.links a:hover,.links a.on{color:var(--gold);border-color:var(--gold);background:var(--lt)}
+.bg{display:none;background:none;border:1px solid var(--ln);color:var(--gold);padding:3px 11px;font-size:18px;border-radius:6px}
+.page{display:none;max-width:1000px;margin:0 auto;padding:26px 5vw 50px}.page.on{display:block;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+h1{font-size:clamp(26px,5.5vw,42px);line-height:1.35}h2{font-size:18px;color:var(--gold);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--ln)}h3{font-size:15px;color:var(--g2);margin-bottom:4px}
+.gold{color:var(--gold)}
+.hero{text-align:center;padding:50px 10px 34px;background:radial-gradient(ellipse at 50% 0,var(--lt),transparent 70%)}
+.hero p{color:var(--mu);max-width:560px;margin:12px auto 20px}
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font-weight:700;font-size:13px;color:#1a1405;padding:9px 20px;border-radius:6px;background:linear-gradient(135deg,#b8902a,var(--g2),#b8902a)}
+.btn.o{background:none;color:var(--gold);border:1px solid var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:18px;margin-bottom:16px}.grid .card{margin:0}
+.card p,.card li{color:var(--mu);font-size:13px}.card ol{margin:6px 18px 0 0}
+.prz{background:rgba(212,175,55,.1);border-right:3px solid var(--gold);padding:10px 14px;border-radius:6px;margin:10px 0;font-size:13px}
+.tag{display:inline-block;font-size:11.5px;color:var(--gold);border:1px solid var(--ln);border-radius:20px;padding:0 10px;margin:2px 0 6px}
+label{display:block;font-size:12px;color:var(--mu);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:9px 12px;background:var(--bg);border:1px solid var(--lt);border-radius:6px;color:#fff;font-size:13px}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+form{max-width:560px;margin:0 auto}
+.chk{display:flex;gap:8px;align-items:flex-start;color:var(--mu);margin-top:14px}.chk input{width:auto;margin-top:6px}
+.msg{display:none;margin:14px 0;padding:10px;border-radius:6px;font-size:13px}.msg.err{display:block;color:#ffb4a8;border:1px solid #a0483a}.msg.ok{display:block;color:var(--g2);border:1px solid var(--ln)}
+.ctr{text-align:center}.note{font-size:12px;color:var(--mu);margin-top:10px}
+footer{text-align:center;padding:26px;border-top:1px solid var(--ln);color:var(--mu);font-size:12px}
+@media(max-width:900px){.bg{display:block}.links{display:none;position:absolute;top:100%;right:0;left:0;flex-direction:column;background:var(--nv);padding:12px 5vw;border-bottom:1px solid var(--ln)}.links.open{display:flex}}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--lt);flex-wrap:wrap}.row small{color:var(--mu)}.bt{padding:3px 10px;font-size:12px;border-radius:5px;border:0;cursor:pointer;color:#fff;background:var(--lt);margin-inline-start:4px}.ok2{background:#2a9d8f}.no2{background:#e63946}.vs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:stretch}.side{flex:1;min-width:170px;max-width:260px;background:var(--bg);border:1px solid var(--lt);border-radius:10px;padding:12px;text-align:center}.side img{width:100%;height:170px;object-fit:cover;border-radius:8px;border:1px solid var(--gold);margin-bottom:8px;background:var(--nv)}.big{font-size:24px;font-weight:700;color:var(--gold)}.vsb{align-self:center;font-size:20px;font-weight:700;color:var(--gold)}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.gal figure{margin:0;background:var(--bg);border:1px solid var(--lt);border-radius:8px;overflow:hidden;text-align:center;font-size:12px}.gal img{width:100%;height:120px;object-fit:cover}.flor{text-align:center;border:1px solid var(--gold);border-radius:12px;padding:14px;margin-bottom:16px;background:linear-gradient(135deg,var(--card),var(--bg))}.late{border:1px solid #e63946;background:rgba(230,57,70,.12);border-radius:8px;padding:10px;margin-top:10px}.vb{display:block;width:100%;text-align:start;margin-top:6px;padding:8px 12px;background:var(--bg);color:var(--tx);border:1px solid var(--lt);border-radius:6px;cursor:pointer;font-size:13px}.vb:hover{border-color:var(--gold)}.hid{display:none}
+select#lg{width:auto;padding:3px 8px;font-size:12px;margin-inline-start:6px}
+.nr{display:flex;align-items:center;gap:4px}
+a.card{display:block;text-decoration:none;color:inherit}a.card:hover,.cl:hover{border-color:var(--gold);transform:translateY(-2px)}.card{transition:.25s}
+.fl{position:fixed;pointer-events:none;z-index:99;font-size:22px;transition:transform .95s cubic-bezier(.2,.8,.3,1),opacity .95s}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;z-index:100;max-width:90vw;text-align:center;background:linear-gradient(135deg,#ffd6e8,#fbe7a1);color:#3a1d33;padding:11px 20px;border-radius:30px;font-weight:600;font-size:13.5px;box-shadow:0 8px 30px rgba(0,0,0,.4);transition:.35s;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}
+.pink{color:var(--pk)}.hero{background:radial-gradient(ellipse at 50% 0,var(--lt),transparent 70%),radial-gradient(ellipse at 90% 20%,rgba(255,183,213,.15),transparent 50%)}
+body.mcmode{background:linear-gradient(160deg,#ff5fa2 0%,#8a5cff 48%,#27d3ff 100%) fixed}
+body.mcmode nav{background:rgba(20,10,60,.85)}
+.mcp h2{color:#fff;border-color:rgba(255,255,255,.5);font-size:22px;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.mcp .card,.mcp form{background:rgba(255,255,255,.93);color:#2a1a4a;border:2px solid #fff;box-shadow:0 8px 28px rgba(60,0,120,.25)}
+.mcp .card p,.mcp .card li,.mcp .note,.mcp label{color:#4b3a78}.mcp b.gold,.mcp .card h3{color:#d6177a}
+.mcp .prz{background:linear-gradient(90deg,#ffe3f1,#e3f6ff);border-right-color:#ff4fa0;color:#2a1a4a}
+.mcp input{background:#fff;color:#2a1a4a;border:1px solid #c9b8ff}
+.mcp .btn{background:linear-gradient(135deg,#ff4fa0,#8a5cff);color:#fff}.mcp .side{background:#fff;border-color:#ff9ccb}.mcp .side h3{color:#d6177a}.mcp .side p{color:#4b3a78}.mcp .big{color:#8a5cff}.mcp .vsb{color:#ff4fa0}
+.live{display:inline-block;background:#ff2d7a;color:#fff;font-size:11px;font-weight:700;padding:1px 10px;border-radius:20px;letter-spacing:.1em;animation:pl 1.4s infinite}@keyframes pl{50%{opacity:.55}}
+.pill{display:inline-block;background:var(--lt);border-radius:20px;padding:1px 12px;font-size:12px;margin:2px}
+</style></head><body>
+<nav><a class="logo" href="#home">✦ AURORA</a><div class="nr"><button class="bg" id="bg" aria-label="menu">☰</button>
+<div class="links" id="lk"><a href="#home" data-t="n_home"></a><a href="#shows" data-t="n_shows"></a><a href="#mc" data-t="n_mc"></a><a href="#night" data-t="n_night"></a><a href="#variety" data-t="n_var"></a><a href="#enroll" data-t="n_enr"></a><a href="#jobs" data-t="n_job"></a><a href="#portal" data-t="n_portal"></a></div>
+<select id="lg" aria-label="language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></div></nav>
+
+<div class="page" id="home">
+<div class="hero"><div class="tag" data-t="h_tag"></div><h1 data-t="h_h1"></h1><p data-t="h_p"></p><a class="btn" href="#enroll" data-t="h_b1"></a> <a class="btn o" href="#shows" data-t="h_b2"></a></div>
+<div class="card"><h2 data-t="h_about_t"></h2><p data-t="h_about"></p></div>
+<div class="grid">
+<a class="card" href="#mc"><span class="tag" data-t="tg_comp"></span><h3 data-t="c_mc_t"></h3><p data-t="c_mc"></p></a>
+<a class="card" href="#night"><span class="tag" data-t="tg_comp"></span><h3 data-t="c_night_t"></h3><p data-t="c_night"></p></a>
+<a class="card" href="#variety"><span class="tag" data-t="tg_fun"></span><h3 data-t="c_var_t"></h3><p data-t="c_var"></p></a>
+<a class="card" href="#shows"><span class="tag" data-t="tg_fest"></span><h3 data-t="c_fest_t"></h3><p data-t="c_fest"></p></a>
+<a class="card" href="#shows"><span class="tag" data-t="tg_con"></span><h3 data-t="c_gala_t"></h3><p data-t="c_gala"></p></a></div></div>
+
+<div class="page" id="shows"><h2 data-t="sh_t"></h2>
+<div class="card cl" data-soon="1"><span class="tag" data-t="tg_fest"></span><h3 data-t="fest_t"></h3><p data-t="fest_p"></p></div>
+<div class="card cl" data-soon="1"><span class="tag" data-t="tg_con"></span><h3 data-t="gala_t"></h3><p data-t="gala_p"></p><p style="margin-top:8px"><b class="gold" data-t="gala_th"></b> <span id="gtheme"></span></p><p style="margin-top:6px" data-t="gala_goal"></p></div>
+<div class="card"><h3 data-t="comm_t"></h3><p data-t="comm_p"></p><div style="margin-top:10px"><a class="btn" href="#enroll" data-t="n_enr"></a> <a class="btn o" href="#jobs" data-t="n_job"></a></div></div></div>
+
+<div class="page mcp" id="mc"><h2><span class="live">LIVE</span> <span data-t="mc_t"></span></h2>
+<div class="card"><p data-t="mc_p"></p><b class="gold" data-t="mc_how"></b><ol><li data-t="mc_s1"></li><li data-t="mc_s2"></li><li data-t="mc_s3"></li><li data-t="mc_s4"></li></ol><div class="prz" data-t="mc_prize"></div></div>
+<div class="card" id="mcbox"></div>
+<form id="cf" novalidate><h2 data-t="cf_t"></h2>
+<label for="cf_c" data-t="l_co"></label><input id="cf_c" dir="ltr" placeholder="@company" autocapitalize="none">
+<label for="cf_g" data-t="cf_g"></label><input id="cf_g"><label for="cf_s" data-t="cf_s"></label><input id="cf_s">
+<label class="chk"><input type="checkbox" id="cf_t"><span data-t="cf_ok"></span></label>
+<div class="msg" id="cf_m"></div><button class="btn" style="width:100%;margin-top:12px" id="cf_b" data-t="cf_b"></button><p class="note" data-t="cf_n"></p></form></div>
+
+<div class="page" id="night"><h2 data-t="ni_t"></h2>
+<div class="card"><p data-t="ni_p"></p><div class="prz" data-t="ni_prize"></div></div>
+<div class="card"><h2 data-t="vt"></h2><p id="vnote" class="note" style="margin:0 0 8px"></p><div id="vlist"></div></div>
+<form id="nf" novalidate><h2 data-t="nf_t"></h2>
+<label for="nc" data-t="l_co"></label><input id="nc" dir="ltr" placeholder="@company" autocapitalize="none">
+<label for="ng" data-t="nf_g"></label><input id="ng"><label for="ns" data-t="nf_s"></label><input id="ns">
+<label for="nk" data-t="nf_k"></label><select id="nk"></select>
+<div class="card" style="margin-top:14px"><b class="gold" data-t="cond_t"></b><ol><li data-t="cond1"></li><li data-t="cond2"></li><li data-t="cond3"></li></ol></div>
+<label class="chk"><input type="checkbox" id="nt"><span data-t="nf_ok"></span></label>
+<div class="msg" id="nm"></div><button class="btn" style="width:100%;margin-top:12px" id="nb" data-t="nf_b"></button><p class="note" data-t="nf_n"></p></form>
+<div class="card" style="margin-top:18px"><h2 data-t="gal_t"></h2><div class="gal" id="gal"></div></div></div>
+
+<div class="page" id="variety"><h2 data-t="va_t"></h2>
+<div class="card"><p data-t="va_p"></p><b class="gold" data-t="va_fmt"></b><ol><li data-t="va_c1"></li><li data-t="va_c2"></li><li data-t="va_c3"></li></ol></div>
+<div class="card"><h3 data-t="va_next_t"></h3><div id="vnext"></div></div>
+<form id="vf" novalidate><h2 data-t="va_form_t"></h2><label for="vn" data-t="va_name"></label><input id="vn" maxlength="40">
+<div class="msg" id="vm"></div><button class="btn" style="width:100%;margin-top:12px" id="vb" data-t="va_b"></button><p class="note" data-t="va_n"></p></form></div>
+
+<div class="page" id="enroll"><h2 data-t="en_t"></h2>
+<form id="ef" novalidate><p class="note" style="margin:0 0 6px" data-t="en_p"></p>
+<label for="ei" data-t="l_ig"></label><input id="ei" dir="ltr" placeholder="@username" autocapitalize="none">
+<div class="card" style="margin-top:14px"><b class="gold" data-t="en_cond"></b><ol><li data-t="en1"></li><li data-t="en2"></li><li data-t="en3"></li><li data-t="en4"></li></ol></div>
+<label class="chk"><input type="checkbox" id="ec"><span data-t="en_ok"></span></label>
+<div class="msg" id="em"></div><button class="btn" style="width:100%;margin-top:12px" id="eb" data-t="en_b"></button>
+<div class="card" style="margin-top:18px"><b class="gold" data-t="st_t"></b><label for="si" data-t="l_ig"></label><input id="si" dir="ltr" placeholder="@username" autocapitalize="none"><div style="margin-top:8px"><button type="button" class="btn o" id="sb1" data-t="st_deb"></button> <button type="button" class="btn o" id="sb2" data-t="st_job"></button></div><div class="msg" id="sm"></div></div></form></div>
+
+<div class="page" id="jobs"><h2 data-t="jo_t"></h2>
+<form id="jf" novalidate><label for="jn" data-t="jo_n"></label><input id="jn" autocomplete="name">
+<label for="ji" data-t="l_ig"></label><input id="ji" dir="ltr" placeholder="@username" autocapitalize="none">
+<label for="jr" data-t="jo_r"></label><select id="jr"></select>
+<div class="msg" id="jm"></div><button class="btn" style="width:100%;margin-top:12px" id="jb" data-t="jo_b"></button><p class="note" data-t="jo_note"></p></form></div>
+
+<div class="page" id="portal"><h2 data-t="po_t"></h2>
+<div class="card" id="plock"><p style="margin-bottom:6px" data-t="po_p"></p><input id="pi" dir="ltr" placeholder="@username" autocapitalize="none"><div style="margin-top:10px"><button class="btn" id="pb" data-t="po_b"></button></div><div class="msg" id="pm"></div></div>
+<div id="pin" class="hid"><div class="flor"><div>🌸 ✨ 🌺 🌿 ✨ 🌸</div><h3 class="gold" style="margin:6px 0" id="pwel"></h3><p id="pnew" style="font-size:13px"></p><div>🌿 🌸 ✨ 🌺 🌸 🌿</div></div>
+<div class="grid"><div class="card"><h2 data-t="po_tasks"></h2><div id="tl"></div><div class="late"><b style="color:#ff8a93" data-t="po_late_t"></b><ul id="late" style="margin:4px 18px 0;font-size:12.5px"></ul></div></div>
+<div class="card"><h2 data-t="po_ev_t"></h2><p id="pev" style="font-size:13px;margin-bottom:12px"></p><h3 data-t="po_raf_t"></h3><p style="font-size:12.5px;color:var(--mu);margin-bottom:10px" data-t="po_raf_p"></p><button class="btn" id="rb" data-t="po_raf_b"></button><div id="rr" class="note" style="font-size:14px;color:var(--g2)"></div></div></div></div></div>
+
+<div class="page" id="admin"><h2>👑 تحكم المديرة</h2>
+<div class="card" id="alock"><label for="ae">الإيميل</label><input id="ae" type="email" dir="ltr" autocomplete="username"><label for="ap">كلمة السر</label><input id="ap" type="password" dir="ltr" autocomplete="current-password"><div style="margin-top:10px"><button class="btn" id="ab">دخول</button></div><div class="msg" id="amsg"></div></div>
+<div id="ain" class="hid"><button class="bt no2" id="alo" style="margin-bottom:10px">تسجيل خروج</button>
+<div class="card"><h3>1. طلبات الترسيم والتوظيف والمنوّعات</h3><div id="aapps"></div></div>
+<div class="card"><h3>2. الترشيحات وتقديمات AURORA MC</h3><div id="anom"></div></div>
+<div class="card"><h3>3. مهمة جديدة لفرقة</h3><label for="tg">اسم الفرقة</label><input id="tg"><label for="tt">المهمة</label><input id="tt"><label for="th">المدة بالساعات (72 = ثلاثة أيام)</label><input id="th" type="number" value="72"><div style="margin-top:8px"><button class="btn" id="tb">تنزيل المهمة</button></div><div id="atasks"></div></div>
+<div class="card"><h3>4. مواجهة AURORA MC</h3><input id="m1" placeholder="الفرقة الأولى"><input id="m2" placeholder="الأغنية" style="margin-top:6px"><input id="m3" dir="ltr" placeholder="https://رابط الصورة" style="margin-top:6px"><input id="m4" placeholder="الفرقة الثانية" style="margin-top:10px"><input id="m5" placeholder="الأغنية" style="margin-top:6px"><input id="m6" dir="ltr" placeholder="https://رابط الصورة" style="margin-top:6px"><label for="m7">نهاية التصويت</label><input id="m7" type="datetime-local"><div style="margin-top:8px"><button class="btn" id="mb">بدء المواجهة (يصفّر الأصوات)</button></div></div>
+<div class="card"><h3>5. صور الحفل والفرق</h3><label for="g1">رابط الصورة</label><input id="g1" dir="ltr" placeholder="https://"><label for="g2">وصف</label><input id="g2"><div style="margin-top:8px"><button class="btn" id="gb">إضافة</button></div><div id="agal"></div></div>
+<div class="card"><h3>6. ثيم حفل الأزياء وفعالية الأعضاء</h3><label for="s1">ثيم حفل الأزياء (يبدأ 5/2)</label><input id="s1"><div style="margin-top:6px"><button class="btn" id="s1b">حفظ الثيم</button></div><label for="s2">فعالية الأسبوع للأعضاء</label><input id="s2"><div style="margin-top:6px"><button class="btn" id="s2b">حفظ الفعالية</button></div></div>
+<div class="card"><h3>7. موعد منافسة المنوّعات (الجمعة)</h3><input id="v1" placeholder="الشركة الأولى"><input id="v2" placeholder="الشركة الثانية" style="margin-top:6px"><label for="v3">الموعد</label><input id="v3" type="datetime-local"><div style="margin-top:8px"><button class="btn" id="vbt">حفظ الموعد</button> <button class="bt no2" id="vdel">مسح الموعد</button></div></div>
+<div class="card"><h3>8. تحديات المنوّعات (الجمعة)</h3>
+<label for="q_type">نوع السؤال</label><select id="q_type"><option value="1">التحدي 1: فرقة الكيبوب من صورة عضو</option><option value="2">التحدي 2: الأغنية من الكلمات</option><option value="3">التحدي 3: الاختلاف بالصورة</option></select>
+<div id="qw_side"><label for="q_side">لأي شركة؟ (6 أسئلة لكل شركة)</label><select id="q_side"><option value="A">الشركة الأولى (A)</option><option value="B">الشركة الثانية (B)</option></select></div>
+<div id="qw_round" class="hid"><label for="q_round">رقم الجولة (1 إلى 5)</label><input id="q_round" type="number" min="1" max="5" value="1"></div>
+<div id="qw_img"><label for="q_img">رابط الصورة (أو اسم ملف رفعتيه مع الموقع)</label><input id="q_img" dir="ltr" placeholder="https://... أو pic1.jpg"></div>
+<div id="qw_txt" class="hid"><label for="q_txt">كلمات من الأغنية</label><textarea id="q_txt"></textarea></div>
+<div id="qw_opts"><label>الخيارات الثلاثة</label><input id="q_o1" placeholder="الخيار 1"><input id="q_o2" placeholder="الخيار 2" style="margin-top:6px"><input id="q_o3" placeholder="الخيار 3" style="margin-top:6px"><label for="q_ok">الجواب الصحيح</label><select id="q_ok"><option value="1">الخيار 1</option><option value="2">الخيار 2</option><option value="3">الخيار 3</option></select></div>
+<div id="qw_img2" class="hid"><label for="q_img2">الصورة المختلفة (اضغطي على مكان الاختلاف)</label><input id="q_img2" dir="ltr" placeholder="https://... أو pic2.jpg"><div id="q_prev" style="position:relative;margin-top:8px"><img id="q_pi" alt="" style="width:100%;display:none;border-radius:8px"><span id="q_dot" style="position:absolute;width:22px;height:22px;margin:-11px;border:3px solid #ff2d7a;border-radius:50%;display:none;pointer-events:none"></span></div></div>
+<div style="margin-top:10px"><button class="btn" id="q_b">إضافة السؤال</button></div><div id="q_list" style="margin-top:10px"></div>
+<h3 style="margin-top:16px">تحكم المباراة</h3><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="bt ok2" id="g_new">مباراة جديدة</button><button class="bt" id="g_s1">ابدأ التحدي 1</button><button class="bt" id="g_s2">ابدأ التحدي 2</button><button class="bt no2" id="g_end">إنهاء</button></div>
+<label for="g_round">التحدي 3: رقم الجولة</label><div style="display:flex;gap:6px"><input id="g_round" type="number" min="1" max="5" value="1" style="width:90px"><button class="bt" id="g_rb">ابدأ الجولة</button></div></div>
+<div class="msg" id="aout"></div></div></div>
+
+<div class="page" id="rules"><h2 data-t="ru_t"></h2><div id="rb"></div></div>
+<div class="page" id="contact"><h2 data-t="co_t"></h2><div class="card ctr"><p data-t="co_p"></p><h3><a style="color:var(--g2)" href="https://instagram.com/aurora_ent_award" dir="ltr">@aurora_ent_award</a></h3></div></div>
+<footer><a href="#rules" style="color:var(--mu)" data-t="f_rules"></a> · <a href="#contact" style="color:var(--mu)" data-t="f_contact"></a> · <a href="#admin" style="color:var(--mu)" data-t="f_admin"></a><p style="margin-top:8px" data-t="copy"></p></footer>
+<div id="toast"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInAnonymously,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,addDoc,getDocs,onSnapshot,query,where,orderBy,limit,writeBatch,increment,serverTimestamp,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyDl91PTJ0ZK5qgQlRFRikMab9xZ-TwH9VM",authDomain:"aurora-c1f42.firebaseapp.com",projectId:"aurora-c1f42",storageBucket:"aurora-c1f42.firebasestorage.app",messagingSenderId:"429647967128",appId:"1:429647967128:web:913068c6f4a8ad17cf71ed"});
+const auth=getAuth(app),db=getFirestore(app),$=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nh=v=>v.trim().replace(/^@/,"").toLowerCase(),OK=/^[a-z0-9._]{1,30}$/;
+const VOPEN=Date.UTC(2026,11,14,21),VCLOSE=Date.UTC(2027,0,1,21),now=()=>Date.now();
+// ===== translations: [ar, en, fr] =====
+const D={
+brand:["أورورا","AURORA","AURORA"],
+n_home:["الرئيسية","Home","Accueil"],n_shows:["عروضنا","Our shows","Spectacles"],n_mc:["AURORA MC","AURORA MC","AURORA MC"],n_night:["AURORA NIGHT","AURORA NIGHT","AURORA NIGHT"],n_var:["المنوّعات","Variety","Variété"],n_enr:["الترسيم","Enrollment","Inscription"],n_job:["التعاون","Join the team","Rejoindre"],n_portal:["الأعضاء 🔒","Members 🔒","Membres 🔒"],
+f_rules:["الشروط","Rules","Règles"],f_contact:["تواصل معنا","Contact","Contact"],f_admin:["دخول المديرة","Director login","Espace directrice"],copy:["© 2026 أورورا للترفيه. جميع الحقوق محفوظة.","© 2026 Aurora Entertainment. All rights reserved.","© 2026 Aurora Entertainment. Tous droits réservés."],
+h_tag:["أهلاً بكم في عالم أورورا","Welcome to the world of Aurora","Bienvenue dans l'univers d'Aurora"],
+h_h1:["مسرح مفتوح لكل <span class='gold'>موهبة</span> 🌸","An open stage for every <span class='gold'>talent</span> 🌸","Une scène ouverte à chaque <span class='gold'>talent</span> 🌸"],
+h_p:["نحنا أورورا، شبكة ترفيه افتراضية بنصنع فيها مسابقات موسيقية وحفلات وبرامج ممتعة، ونفتح المسرح للشركات والفرق والفنانين والمصممين ومحرّري الفيديو ومنتجي الفعاليات. تعالوا نلمع سوا ✨","We are Aurora, a virtual entertainment network that creates music competitions, shows and fun programs, with an open stage for companies, groups, artists, designers, video editors and event producers. Come and shine with us ✨","Nous sommes Aurora, un réseau de divertissement virtuel qui crée des concours musicaux, des spectacles et des programmes amusants, avec une scène ouverte aux entreprises, groupes, artistes, designers, monteurs vidéo et producteurs d'événements. Venez briller avec nous ✨"],
+h_b1:["انضم لعائلتنا","Join our family","Rejoignez-nous"],h_b2:["شو عندنا؟","What do we offer?","Que proposons-nous ?"],
+h_about_t:["مين نحنا؟","Who are we?","Qui sommes-nous ?"],
+h_about:["أورورا للترفيه شبكة إنتاج افتراضية متخصصة بالعروض الكبيرة: مسابقات موسيقية أسبوعية، حفل جوائز سنوي، مهرجانات موسمية، حفلات أزياء بمواضيع، وبرامج منوّعة. هدفنا نعطي كل شركة وفرقة وفنان مكان دافئ ولطيف يتألقوا فيه ويتعاونوا مع بعض 💛","Aurora Entertainment is a virtual production network focused on big shows: weekly music competitions, an annual awards ceremony, seasonal festivals, themed fashion galas and variety programs. Our goal is to give every company, group and artist a warm, friendly place to shine and collaborate 💛","Aurora Entertainment est un réseau de production virtuel dédié aux grands spectacles : concours musicaux hebdomadaires, cérémonie de remise de prix annuelle, festivals saisonniers, galas de mode à thème et programmes de variété. Notre but est d'offrir à chaque entreprise, groupe et artiste un lieu chaleureux pour briller et collaborer 💛"],
+tg_comp:["تنافسي","Competitive","Compétitif"],tg_fun:["ترفيهي","Fun","Amusant"],tg_fest:["احتفالي · بدون تصويت","Festive · no voting","Festif · sans vote"],tg_con:["مفاهيمي","Conceptual","Conceptuel"],
+c_mc_t:["🎶 AURORA MC","🎶 AURORA MC","🎶 AURORA MC"],c_mc:["مسابقة كل خميس بجو الكيبوب: كوفرات وتصويت وبطل الأسبوع","Every Thursday, K-pop style: covers, votes and a weekly champion","Chaque jeudi, ambiance K-pop : covers, votes et champion de la semaine"],
+c_night_t:["🏆 AURORA NIGHT","🏆 AURORA NIGHT","🏆 AURORA NIGHT"],c_night:["حفل الجوائز الكبير يوم 1/1/2027، والتصويت من 15/12","The big awards night on 1/1/2027, voting opens 15/12","La grande soirée des prix le 1/1/2027, votes dès le 15/12"],
+c_var_t:["🎮 المنوّعات","🎮 Variety show","🎮 Émission de variété"],c_var:["كل جمعة شركتين بيتنافسوا بتحديات كيبوب ممتعة","Every Friday two companies compete in fun K-pop challenges","Chaque vendredi, deux entreprises s'affrontent dans des défis K-pop amusants"],
+c_fest_t:["🎄 المهرجانات الموسمية","🎄 Seasonal festivals","🎄 Festivals saisonniers"],c_fest:["مسارح غنائية احتفالية بدون تصويت ولا جوائز","Festive singing stages, no voting and no awards","Scènes chantées festives, sans vote ni prix"],
+c_gala_t:["👗 حفل الأزياء","👗 Fashion gala","👗 Gala de mode"],c_gala:["يبدأ يوم 5/2، بثيم من المديرة","Starts on 5/2, with a theme from the director","Commence le 5/2, avec un thème de la directrice"],
+sh_t:["عروضنا وإنتاجاتنا","Our shows and productions","Nos spectacles et productions"],
+fest_t:["🎄 المهرجانات الموسمية","🎄 Seasonal music festivals","🎄 Festivals musicaux saisonniers"],
+fest_p:["على طريقة حفلات نهاية السنة الغنائية: مسارح مباشرة وعروض خاصة بالمواسم والأعياد (مثل الكريسماس)، كلها أداء صوتي وتعاونات خاصة ومسارح احتفالية، بدون أي تصويت أو جوائز. بس فرحة وغناء 🎄✨","Like the big end-of-year singing shows: live stages and special seasonal and holiday shows (like Christmas), all about vocal performances, special collaborations and festive stages, with no voting and no awards. Just joy and singing 🎄✨","Comme les grands shows chantés de fin d'année : scènes en direct et spectacles spéciaux pour les saisons et les fêtes (comme Noël), centrés sur le chant, les collaborations spéciales et les scènes festives, sans vote ni prix. Juste de la joie et du chant 🎄✨"],
+gala_t:["👗 حفلات الأزياء الموضوعية","👗 Themed fashion galas","👗 Galas de mode à thème"],
+gala_p:["حفل أزياء بمواضيع على طريقة الـ Met Gala: سجادة حمراء ومفاهيم أنيقة للمصممين والستايلست والفنانين البصريين. أول حفل يبدأ يوم <b>5/2/2027</b>.","A themed fashion gala in the style of the Met Gala: a red carpet and elegant concepts for designers, stylists and visual artists. The first gala starts on <b>5/2/2027</b>.","Un gala de mode à thème dans le style du Met Gala : tapis rouge et concepts élégants pour designers, stylistes et artistes visuels. Le premier gala commence le <b>5/2/2027</b>."],
+gala_th:["ثيم الحفل من المديرة:","The theme comes from the director:","Le thème vient de la directrice :"],
+gala_def:["رح تعلنه المديرة قريبًا، ترقبوا المفاجأة 🌸","The director will announce it soon, stay tuned 🌸","La directrice l'annoncera bientôt, restez à l'écoute 🌸"],
+gala_goal:["الهدف من الحفل نشوف إبداعاتكم وأفكاركم وكل شي بيميّزكم، فتعالوا عبّروا بحرية 💖","The goal is to see your creativity, your ideas and everything that makes you unique. Come and express yourselves freely 💖","Le but est de découvrir votre créativité, vos idées et tout ce qui vous rend unique. Venez vous exprimer librement 💖"],
+comm_t:["🤝 المسرح المفتوح","🤝 The open stage","🤝 La scène ouverte"],
+comm_p:["مسرح مفتوح ومساحة تعاون للشركات الافتراضية والفرق والفنانين المنفردين ومصممي الجرافيك ومحرّري الفيديو ومنتجي الفعاليات، ليتعاونوا ويتألقوا معًا.","An open stage and creative hub for virtual companies, music groups, solo performers, graphic designers, video editors and event producers to collaborate and shine together.","Une scène ouverte et un lieu de création pour entreprises virtuelles, groupes, solistes, graphistes, monteurs vidéo et producteurs d'événements, pour collaborer et briller ensemble."],
+soon1:["لسا هالشي ما فتح، بس عم نجهّزه إلكم بكل حب 🌸","This isn't open yet, but we're preparing it for you with love 🌸","Ce n'est pas encore ouvert, mais nous le préparons pour vous avec amour 🌸"],
+soon2:["شوي صبر يا حلوين، المفاجأة بتستاهل ✨","A little patience, lovely people, the surprise is worth it ✨","Encore un peu de patience, la surprise en vaut la peine ✨"],
+soon3:["قريبًا جدًا! خلّوا عيونكم علينا 💖","Very soon! Keep your eyes on us 💖","Très bientôt ! Gardez un œil sur nous 💖"],
+mc_t:["AURORA MC · مسابقة الخميس","AURORA MC · Thursday showdown","AURORA MC · le duel du jeudi"],
+mc_p:["مسابقة موسيقية أسبوعية بجو برامج الموسيقى الكورية. الشركات والفرق والمنفردين بيقدموا كوفرات لأغاني، وبيتنافسوا على كأس بطل الأسبوع 🎤","A weekly music competition with the vibe of Korean music shows. Companies, groups and soloists submit song covers and compete for the Weekly Champion trophy 🎤","Un concours musical hebdomadaire dans l'ambiance des émissions musicales coréennes. Entreprises, groupes et solistes présentent des covers et se disputent le trophée du champion de la semaine 🎤"],
+mc_how:["كيف بتشتغل؟","How does it work?","Comment ça marche ?"],
+mc_s1:["قدّموا كوفر لأغنية من النموذج تحت.","Submit a song cover with the form below.","Envoyez un cover avec le formulaire ci-dessous."],
+mc_s2:["تصويت أولي على إنستغرام لاختيار المتأهلين.","Preliminary voting on Instagram picks the finalists.","Un vote préliminaire sur Instagram désigne les finalistes."],
+mc_s3:["تصويت نهائي مباشر هون على الموقع، من أول الأسبوع للخميس.","Final live voting right here on the website, from the start of the week until Thursday.","Vote final en direct ici sur le site, du début de la semaine jusqu'au jeudi."],
+mc_s4:["الفائز بيتتوّج بطل الأسبوع 🏆","The winner is crowned Weekly Champion 🏆","Le gagnant est couronné champion de la semaine 🏆"],
+mc_prize:["🏆 <b>الفائز:</b> كأس بطل الأسبوع + 4 متابعين + ترويج للأغنية الرابحة 3 أيام.","🏆 <b>The winner:</b> Weekly Champion trophy + 4 followers + 3 days of promotion for the winning song.","🏆 <b>Le gagnant :</b> trophée du champion de la semaine + 4 abonnés + 3 jours de promotion pour la chanson gagnante."],
+mc_none:["🎶 لسا ما بدأت مواجهة هالأسبوع، بس قريب رح يضوي المسرح! ارجعوا لنا 🌸","🎶 This week's showdown hasn't started yet, but the stage will light up soon! Come back to us 🌸","🎶 Le duel de cette semaine n'a pas encore commencé, mais la scène va bientôt s'illuminer ! Revenez nous voir 🌸"],
+mc_vote:["صوّت","Vote","Voter"],mc_end:["ينتهي التصويت خلال ","Voting ends in ","Fin du vote dans "],mc_win:["🏆 بطل الأسبوع:","🏆 Weekly Champion:","🏆 Champion de la semaine :"],mc_tie:["تعادل جميل! 💞","A lovely tie! 💞","Une belle égalité ! 💞"],
+cf_t:["🎤 قدّم كوفر لهالأسبوع","🎤 Submit a cover for this week","🎤 Envoyez un cover pour cette semaine"],
+l_co:["اسم حساب الشركة على إنستغرام","Company Instagram username","Compte Instagram de l'entreprise"],l_ig:["حسابك على إنستغرام","Your Instagram username","Votre compte Instagram"],
+cf_g:["اسم الفرقة أو الفنان المنفرد","Group or solo artist name","Nom du groupe ou de l'artiste solo"],cf_s:["اسم الأغنية (ورابط الكوفر إن وجد)","Song title (and cover link if any)","Titre de la chanson (et lien du cover s'il existe)"],
+cf_ok:["أؤكد أن البيانات صحيحة وأن الكوفر من عملنا.","I confirm the details are correct and the cover is our own work.","Je confirme que les informations sont exactes et que le cover est notre œuvre."],
+cf_b:["إرسال الكوفر 🎶","Send the cover 🎶","Envoyer le cover 🎶"],cf_n:["بيظهر بعد موافقة المديرة.","It appears after the director's approval.","Il apparaît après l'accord de la directrice."],
+ni_t:["🏆 AURORA NIGHT · حفل الجوائز الكبرى","🏆 AURORA NIGHT · the grand awards","🏆 AURORA NIGHT · la grande cérémonie"],
+ni_p:["حفلنا السنوي على نظام MAMA وMMA، يوم <b>1/1/2027</b>. الترشيح عن طريق الشركات فقط (ما منقبل مشاركين بدون شركة). التصويت للفانز بيفتح <b>15/12</b> وبيسكّر يوم الحفل، وصوت واحد بس لكل فئة.","Our annual ceremony in the MAMA and MMA style, on <b>1/1/2027</b>. Nominations are made by companies only (no participants without a company). Fan voting opens on <b>15/12</b> and closes on the ceremony day, with one vote per category.","Notre cérémonie annuelle dans le style des MAMA et MMA, le <b>1/1/2027</b>. Les nominations se font uniquement par les entreprises (pas de participants sans entreprise). Le vote des fans ouvre le <b>15/12</b> et ferme le jour de la cérémonie, avec un vote par catégorie."],
+ni_prize:["🎁 <b>الجائزة:</b> 10 متابعين للفرقة أو الفنان الفائز + ترويج مجاني أسبوعين على حساب أورورا.","🎁 <b>Prize:</b> 10 followers for the winning group or artist + 2 weeks of free promotion on the Aurora account.","🎁 <b>Récompense :</b> 10 abonnés pour le groupe ou l'artiste gagnant + 2 semaines de promotion gratuite sur le compte Aurora."],
+vt:["🗳️ التصويت","🗳️ Voting","🗳️ Vote"],
+v_before:["التصويت بيفتح يوم 15/12. جهّزوا حماسكم 💫","Voting opens on 15/12. Get your excitement ready 💫","Le vote ouvre le 15/12. Préparez votre enthousiasme 💫"],v_open:["التصويت مفتوح لحد يوم الحفل 1/1/2027. صوت واحد لكل فئة.","Voting is open until the ceremony on 1/1/2027. One vote per category.","Le vote est ouvert jusqu'à la cérémonie du 1/1/2027. Un vote par catégorie."],v_closed:["انتهى التصويت، شكرًا لكل اللي شارك 💛","Voting has ended, thank you to everyone who took part 💛","Le vote est terminé, merci à tous les participants 💛"],
+v_none:["لسا ما في ترشيحات معتمدة، بس قريبًا رح تظهر 🌸","No approved nominations yet, but they will appear soon 🌸","Pas encore de nominations validées, elles apparaîtront bientôt 🌸"],
+nf_t:["🏢 ترشيح (للشركات فقط)","🏢 Nominate (companies only)","🏢 Nominer (entreprises uniquement)"],nf_g:["اسم الفرقة / الفنان","Group / artist name","Nom du groupe / de l'artiste"],nf_s:["الأغنية المرشّحة","Nominated song","Chanson nominée"],nf_k:["فئة الجائزة","Award category","Catégorie du prix"],nf_sel:["اختر الفئة","Select a category","Choisissez une catégorie"],
+cond_t:["شروط التسجيل بالمسابقة","Competition entry conditions","Conditions d'inscription au concours"],
+cond1:["تنزيل ستوري على حساب المتسابق بأنه سيشارك بالمسابقة.","Post an Instagram story on the participant's account announcing participation.","Publier une story Instagram sur le compte du participant annonçant sa participation."],cond2:["متابعة حساب الشركة من حسابين.","Follow the company account from two accounts.","Suivre le compte de l'entreprise depuis deux comptes."],cond3:["التفاعل مع 3 منشورات للشركة.","Engage with 3 of the company's posts.","Interagir avec 3 publications de l'entreprise."],
+nf_ok:["أؤكد التزامي بالشروط وصحة البيانات.","I confirm I meet the conditions and my details are correct.","Je confirme respecter les conditions et l'exactitude des informations."],nf_b:["تسجيل الترشيح","Submit nomination","Envoyer la nomination"],nf_n:["الترشيح بيظهر بالتصويت بعد موافقة المديرة.","The nomination appears in voting after the director's approval.","La nomination apparaît dans le vote après l'accord de la directrice."],
+gal_t:["📸 لحظات وصور الحفل وفرق الشركة","📸 Moments, ceremony photos and company groups","📸 Moments, photos de la cérémonie et groupes"],gal_none:["الصور جاية قريبًا 🌸","Photos are coming soon 🌸","Les photos arrivent bientôt 🌸"],
+va_t:["🎮 برنامج المنوّعات · كل جمعة","🎮 Variety show · every Friday","🎮 Émission de variété · chaque vendredi"],
+va_p:["كل جمعة منستضيف شركتين بيتنافسوا بتحديات كيبوب ممتعة. قدّموا طلب باسم شركتكم، والمديرة بتقبل الشركات وبتحدد موعد المنافسة هون على الموقع 💕","Every Friday we host two companies competing in fun K-pop challenges. Send a request with your company name, and the director accepts companies and sets the match time here on the website 💕","Chaque vendredi nous accueillons deux entreprises qui s'affrontent dans des défis K-pop amusants. Envoyez une demande avec le nom de votre entreprise ; la directrice accepte les entreprises et fixe l'horaire du match ici sur le site 💕"],
+va_fmt:["التحديات الثلاثة:","The three challenges:","Les trois défis :"],
+va_c1:["خمّن فرقة الكيبوب من صورة عضو: 6 مرات لكل شركة، وبكل مرة 3 خيارات، وبتلعب شركة بعد الثانية.","Guess the K-pop group from a member's photo: 6 rounds per company, 3 choices each time, one company after the other.","Devinez le groupe K-pop à partir de la photo d'un membre : 6 manches par entreprise, 3 choix à chaque fois, l'une après l'autre."],
+va_c2:["خمّن أغنية الكيبوب من كلماتها: 6 مرات لكل شركة بنفس النظام.","Guess the K-pop song from its lyrics: 6 rounds per company, same system.","Devinez la chanson K-pop grâce aux paroles : 6 manches par entreprise, même système."],
+va_c3:["جد الاختلاف بالصورة (صور كيبوب): 5 مرات، دقيقة لكل مرة. اللي بيخلص أسرع بياخد نقطة والتاني بتنخصم منه نقطة.","Spot the difference in a K-pop picture: 5 rounds, one minute each. The fastest gets a point and the other loses a point.","Trouvez la différence dans une image K-pop : 5 manches, une minute chacune. Le plus rapide gagne un point, l'autre en perd un."],
+va_next_t:["📅 موعد المنافسة القادمة","📅 Next match","📅 Prochain match"],
+va_none:["لسا المديرة ما حددت موعد، بس رح نخبركم أول ما يجهز 🌸","The director hasn't set a date yet, but we'll tell you as soon as it's ready 🌸","La directrice n'a pas encore fixé de date, mais nous vous préviendrons dès que ce sera prêt 🌸"],va_in:["بعد ","In ","Dans "],
+va_form_t:["🏢 قدّم طلب مشاركة","🏢 Request to take part","🏢 Demande de participation"],va_name:["اسم شركتكم","Your company name","Nom de votre entreprise"],va_b:["إرسال الطلب","Send request","Envoyer la demande"],va_n:["بس اسم الشركة، والمديرة بتراجع الطلبات.","Just the company name; the director reviews requests.","Juste le nom de l'entreprise ; la directrice examine les demandes."],
+en_t:["🎤 الترسيم في شركة أورورا","🎤 Enrollment at Aurora","🎤 Inscription chez Aurora"],en_p:["بتصير مغنّي في شركتنا بعد قبول طلبك. قبل ما تجي، بس حط حسابك على إنستغرام 💫","You become a singer at our company once your request is accepted. Before you come, just enter your Instagram account 💫","Vous devenez chanteur de notre entreprise une fois votre demande acceptée. Avant de venir, indiquez simplement votre compte Instagram 💫"],
+en_cond:["شروط الترسيم","Enrollment conditions","Conditions d'inscription"],en1:["متابعة حساب الشركة.","Follow the company account.","Suivre le compte de l'entreprise."],en2:["التفاعل مع جميع المنشورات.","Engage with all posts.","Interagir avec toutes les publications."],en3:["يُمنع منعًا باتًا أن يترسّم أي شخص من شركتنا في شركة أخرى، وسيتم كشف ذلك.","It is strictly forbidden for anyone from our company to enroll with another company, and it will be discovered.","Il est strictement interdit à toute personne de notre entreprise de s'inscrire dans une autre entreprise, et cela sera découvert."],en4:["يُمنع التأخر في تسليم المشروع بدون سبب.","Delaying project delivery without a reason is not allowed.","Retarder la remise du projet sans raison n'est pas autorisé."],
+en_ok:["أتعهد بالالتزام بشروط الترسيم.","I commit to the enrollment conditions.","Je m'engage à respecter les conditions d'inscription."],en_b:["إرسال طلب الترسيم 🌸","Send enrollment request 🌸","Envoyer la demande 🌸"],
+st_t:["تحقّق من حالة طلبك","Check your request status","Vérifiez l'état de votre demande"],st_deb:["طلب الترسيم","Enrollment request","Demande d'inscription"],st_job:["طلب التعاون","Join request","Demande de collaboration"],
+jo_t:["🤝 التعاون والانضمام للفريق","🤝 Join the team","🤝 Rejoindre l'équipe"],jo_n:["الاسم","Name","Nom"],jo_r:["الوظيفة المطلوبة","Role you want","Poste souhaité"],jo_sel:["اختر الوظيفة","Select a role","Choisissez un poste"],jo_b:["تقديم الطلب 💼","Send application 💼","Envoyer la candidature 💼"],jo_note:["للتحقق من حالة طلبك، افتح صفحة الترسيم.","To check your status, open the Enrollment page.","Pour vérifier votre statut, ouvrez la page Inscription."],
+po_t:["🔒 بوابة مترسمي وموظفي أورورا","🔒 Aurora members & staff portal","🔒 Portail des membres et du personnel Aurora"],po_p:["أدخل حسابك على إنستغرام (لازم تكون مقبول من المديرة).","Enter your Instagram account (you must be accepted by the director).","Entrez votre compte Instagram (vous devez avoir été accepté par la directrice)."],po_b:["دخول","Enter","Entrer"],
+po_wel:["🎉 تم قبولك! أهلاً بك يا @{h} في خانة الأعضاء","🎉 You're in! Welcome, @{h}, to the members area","🎉 Vous êtes accepté(e) ! Bienvenue, @{h}, dans l'espace membres"],po_new:["نرحب بالأعضاء الجدد: ","Welcome to our newest members: ","Bienvenue à nos nouveaux membres : "],
+po_tasks:["⏰ المهام","⏰ Tasks","⏰ Tâches"],po_none:["لا توجد مهام حاليًا، استمتعوا بوقتكم 🌸","No tasks right now, enjoy your time 🌸","Aucune tâche pour le moment, profitez-en 🌸"],po_late_t:["🐢 المتأخرون عن التسليم (يلا شدّوا حيلكم!):","🐢 Late with delivery (come on, you can do it!):","🐢 En retard de livraison (courage !) :"],po_late_none:["ما في متأخرين، برافو 👏","No one is late, bravo 👏","Personne n'est en retard, bravo 👏"],
+po_done:["✅ تم التسليم","✅ Delivered","✅ Livré"],po_late:["❌ متأخر","❌ Late","❌ En retard"],po_btn:["تم","Done","Fait"],po_left:["⏳ باقي ","⏳ Left: ","⏳ Reste : "],
+po_ev_t:["🎉 فعاليات الشركة","🎉 Company events","🎉 Événements de l'entreprise"],po_ev_def:["فعالية الأسبوع قريبًا، جهّزوا حالكم 💃","This week's event is coming soon, get ready 💃","L'événement de la semaine arrive bientôt, préparez-vous 💃"],
+po_raf_t:["🎲 القرعة","🎲 The raffle","🎲 Le tirage au sort"],po_raf_p:["قرعة لفناني الشركة. الفائز بينحط اسمه بلوحة الشرف، والباقي بينزلوا كوفر لأسوأ أغنية مرت على التاريخ 😈","A raffle for the company's artists. The winner's name goes on the honor board, and everyone else posts a cover of the worst song in history 😈","Un tirage au sort pour les artistes de l'entreprise. Le nom du gagnant va au tableau d'honneur, et tous les autres font un cover de la pire chanson de l'histoire 😈"],po_raf_b:["🎰 ابدأ القرعة","🎰 Start the raffle","🎰 Lancer le tirage"],po_raf_w:["🏆 الفائز:","🏆 Winner:","🏆 Gagnant(e) :"],po_raf_r:["والباقي: كوفر لأسوأ أغنية مرت على التاريخ 😈","Everyone else: a cover of the worst song in history 😈","Tous les autres : un cover de la pire chanson de l'histoire 😈"],po_raf_min:["لازم فنانَين على الأقل 🌸","At least two artists are needed 🌸","Il faut au moins deux artistes 🌸"],
+ru_t:["الشروط والأحكام","Rules and conditions","Règles et conditions"],co_t:["تواصل معنا","Contact us","Contactez-nous"],co_p:["حساب الشركة على إنستغرام 💛","Our Instagram account 💛","Notre compte Instagram 💛"],
+m_ig:["اكتب حساب إنستغرام صحيح من فضلك 🌸","Please enter a valid Instagram username 🌸","Veuillez saisir un compte Instagram valide 🌸"],m_req:["عبّي كل الحقول من فضلك 🌸","Please fill in all the fields 🌸","Veuillez remplir tous les champs 🌸"],m_name:["اكتب الاسم من فضلك 🌸","Please enter the name 🌸","Veuillez saisir le nom 🌸"],m_acc:["لازم توافق على الشروط أول 💫","Please accept the conditions first 💫","Veuillez d'abord accepter les conditions 💫"],m_err:["صار خطأ صغير، جرّب مرة ثانية 🙏","A small error happened, please try again 🙏","Une petite erreur s'est produite, réessayez 🙏"],m_dup:["هالحساب قدّم طلب من قبل، تحقّق من حالته من تحت 💌","This account already sent a request, check its status below 💌","Ce compte a déjà envoyé une demande, vérifiez son état ci-dessous 💌"],m_nf:["ما لقينا طلب بهالحساب 🔍","We couldn't find a request for this account 🔍","Aucune demande trouvée pour ce compte 🔍"],m_pend:["⏳ طلبك قيد المراجعة، شوي صبر 💛","⏳ Your request is being reviewed, a little patience 💛","⏳ Votre demande est en cours d'examen, un peu de patience 💛"],m_accd:["✅ تم قبولك! أهلاً بك 🎉","✅ You're accepted! Welcome 🎉","✅ Vous êtes accepté(e) ! Bienvenue 🎉"],m_rej:["❌ لم يتم القبول هالمرة، لا تزعل وجرّب بوقت ثاني 💞","❌ Not accepted this time, don't be sad and try again later 💞","❌ Non accepté cette fois, ne soyez pas triste et réessayez plus tard 💞"],
+ok_enr:["شكرًا! وصلنا طلب الترسيم 🌸 تابع حالته من الأسفل.","Thank you! We got your enrollment request 🌸 Follow its status below.","Merci ! Nous avons reçu votre demande 🌸 Suivez son état ci-dessous."],ok_job:["شكرًا! وصلنا طلبك 💼 وبنتواصل معك قريبًا.","Thank you! We got your application 💼 and will contact you soon.","Merci ! Nous avons reçu votre candidature 💼 et vous contacterons bientôt."],ok_nom:["شكرًا! الترشيح وصلنا وبانتظار موافقة المديرة 🏆","Thank you! The nomination reached us and awaits the director's approval 🏆","Merci ! La nomination nous est parvenue et attend l'accord de la directrice 🏆"],ok_cov:["شكرًا! وصلنا الكوفر وبانتظار موافقة المديرة 🎶","Thank you! Your cover reached us and awaits the director's approval 🎶","Merci ! Votre cover nous est parvenu et attend l'accord de la directrice 🎶"],ok_var:["شكرًا! وصل طلب شركتكم 🎮 والمديرة رح تراجعه.","Thank you! Your company's request arrived 🎮 and the director will review it.","Merci ! La demande de votre entreprise est arrivée 🎮 et la directrice l'examinera."],
+m_vc:["التصويت مش مفتوح هلأ، بس قريبًا 💫","Voting isn't open right now, but it will be soon 💫","Le vote n'est pas ouvert pour l'instant, mais bientôt 💫"],m_voted:["صوّتّ بهالفئة من قبل، شكرًا إلك 💛","You already voted in this category, thank you 💛","Vous avez déjà voté dans cette catégorie, merci 💛"],m_vok:["تم تسجيل صوتك ✅ شكرًا إلك 💖","Your vote is in ✅ thank you 💖","Votre vote est enregistré ✅ merci 💖"],m_vfail:["ما قدرنا نسجّل الصوت، جرّب كمان مرة 🙏","We couldn't record the vote, please try again 🙏","Impossible d'enregistrer le vote, réessayez 🙏"],m_mcv:["صوّتّ هالأسبوع من قبل، شكرًا إلك 💛","You already voted this week, thank you 💛","Vous avez déjà voté cette semaine, merci 💛"],m_nm:["هالحساب لسا مش مقبول، تابع حالة طلبك من صفحة الترسيم 💌","This account isn't accepted yet, check your request on the Enrollment page 💌","Ce compte n'est pas encore accepté, vérifiez votre demande sur la page Inscription 💌"],
+};
+const CATS=[["أفضل فوكال","Best Vocalist","Meilleur(e) chanteur(se)"],["أسرع رابر","Fastest Rapper","Rappeur le plus rapide"],["فرقة السنة","Group of the Year","Groupe de l'année"],["أفضل فرقة جديدة","Best New Group","Meilleur nouveau groupe"],["أفضل شركة","Best Company","Meilleure entreprise"],["أفضل مصممة","Best Designer","Meilleure designer"],["أفضل منفردة","Best Soloist","Meilleure soliste"],["أفضل فرقة مختلطة","Best Mixed Group","Meilleur groupe mixte"],["أفضل Cover","Best Cover","Meilleur cover"],["أفضل أغنية لفرقة حرة","Best Song by a Free Group","Meilleure chanson d'un groupe libre"]];
+const ROLES=[["مصمم فيديوهات وصور للشركة","Video & photo designer","Designer vidéo et photo"],["مانجر للفرق والمغنيين (Manager)","Manager for groups and singers","Manager de groupes et chanteurs"],["صحفي ينزل أخبار عن الشركة","Company journalist","Journaliste de l'entreprise"],["منتج أغاني","Song producer","Producteur de chansons"],["مدرب للفرق","Group trainer","Entraîneur de groupes"],["محرّر/ة فيديو","Video editor","Monteur(se) vidéo"],["منتج/ة فعاليات","Event producer","Producteur(trice) d'événements"],["مقدّم/ة برامج","Show host","Présentateur(trice)"]];
+const RU=[[["شروط التسجيل بالمسابقة","Competition entry conditions","Conditions d'inscription au concours"],["cond1","cond2","cond3"]],[["شروط الترسيم","Enrollment conditions","Conditions d'inscription"],["en1","en2","en3","en4"]],[["أحكام عامة","General","Général"],["g1","g2","g3","g4","g5"]]];
+Object.assign(D,{va_lobby:["المباراة جاهزة! استنوا المديرة تبدأ التحدي 🌸","The match is ready! Wait for the director to start the challenge 🌸","Le match est prêt ! Attendez que la directrice lance le défi 🌸"],va_live:["🔴 المباراة بدأت · التحدي {s}","🔴 The match is live · challenge {s}","🔴 Le match est en direct · défi {s}"],va_done:["🏁 انتهت المباراة، شكرًا للجميع 💖","🏁 The match is over, thank you all 💖","🏁 Le match est terminé, merci à tous 💖"],g1:["الغش أو السلوك غير اللائق يؤدي إلى الاستبعاد.","Cheating or inappropriate behaviour leads to disqualification.","La triche ou un comportement inapproprié entraîne la disqualification."],g2:["قرارات اللجنة نهائية.","The panel's decisions are final.","Les décisions du jury sont définitives."],g3:["التصويت بصوت واحد لكل فئة.","One vote per category.","Un vote par catégorie."],g4:["AURORA MC: تصويت أولي على إنستغرام ونهائي على الموقع.","AURORA MC: preliminary voting on Instagram, final voting on the website.","AURORA MC : vote préliminaire sur Instagram, vote final sur le site."],g5:["المهرجانات الموسمية بدون تصويت وبدون جوائز.","Seasonal festivals have no voting and no awards.","Les festivals saisonniers n'ont ni vote ni prix."]});
+// ===== language =====
+const LI={ar:0,en:1,fr:2};let lang="ar",L=0;const t=k=>(D[k]||[k,k,k])[L];
+let nomsC=[],galC=[],galaTheme="",varM=null,mc=null,tasks=[],evText="",me=null,uid=null,admin=false,unsubA=[];
+function setLang(l){lang=l;L=LI[l];document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";$("lg").value=l;
+document.querySelectorAll("[data-t]").forEach(e=>{e.innerHTML=t(e.getAttribute("data-t"))});
+const nk=$("nk").value;$("nk").innerHTML='<option value="">'+t("nf_sel")+'</option>'+CATS.map((c,i)=>`<option value="${i}">${c[L]}</option>`).join("");$("nk").value=nk;
+const jr=$("jr").value;$("jr").innerHTML='<option value="">'+t("jo_sel")+'</option>'+ROLES.map((r,i)=>`<option value="${i}">${r[L]}</option>`).join("");$("jr").value=jr;
+$("rb").innerHTML=RU.map(s=>`<div class="card"><h3>${s[0][L]}</h3><ol>${s[1].map(k=>`<li>${t(k)}</li>`).join("")}</ol></div>`).join("");
+drawVote();drawGala();drawMC();drawTasks();drawVar();drawEv();drawGal();if(me)welcome();try{localStorage.setItem("lang",l)}catch(e){}}
+$("lg").onchange=e=>setLang(e.target.value);
+// ===== effects =====
+const FL=["🌸","🌺","🌷","🌼","💮","✨"];
+function burst(x,y){for(let i=0;i<10;i++){const s=document.createElement("span");s.className="fl";s.textContent=FL[i%FL.length];s.style.left=x+"px";s.style.top=y+"px";document.body.appendChild(s);const a=Math.random()*Math.PI*2,d=50+Math.random()*80;requestAnimationFrame(()=>{s.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-40}px) rotate(${Math.random()*360}deg)`;s.style.opacity="0"});setTimeout(()=>s.remove(),1000)}}
+addEventListener("click",e=>{if(e.target.closest("button,.btn,.links a,a.card,.cl,.vb"))burst(e.clientX,e.clientY)});
+let tt;function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),3200)}
+document.addEventListener("click",e=>{if(e.target.closest("[data-soon]")&&!e.target.closest("a,button"))toast(t("soon"+(1+Math.floor(Math.random()*3))))});
+const show=(m,k,ok)=>{m.textContent=t(k);m.className="msg "+(ok?"ok":"err")};
+// ===== routing =====
+const P=["home","shows","mc","night","variety","enroll","jobs","portal","admin","rules","contact"];
+function route(){let h=(location.hash||"#home").slice(1);if(!P.includes(h))h="home";document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===h));document.querySelectorAll(".links a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+h));document.body.classList.toggle("mcmode",h==="mc");$("lk").classList.remove("open");scrollTo(0,0)}
+addEventListener("hashchange",route);$("bg").onclick=()=>$("lk").classList.toggle("open");
+// ===== auth =====
+onAuthStateChanged(auth,u=>{if(!u){signInAnonymously(auth).catch(()=>{});return}uid=u.uid;admin=!u.isAnonymous;$("alock").classList.toggle("hid",admin);$("ain").classList.toggle("hid",!admin);unsubA.forEach(f=>f());unsubA=[];if(admin)startAdmin()});
+// ===== applications =====
+async function apply(type,h,extra,m,okk){try{await setDoc(doc(db,"apps",type+"_"+h),{type,handle:h,status:"pending",createdAt:serverTimestamp(),...extra});show(m,okk,1);return 1}catch(e){show(m,e.code==="permission-denied"?"m_dup":"m_err",0)}}
+$("eb").onclick=async e=>{e.preventDefault();const m=$("em"),h=nh($("ei").value);if(!OK.test(h))return show(m,"m_ig",0);if(!$("ec").checked)return show(m,"m_acc",0);if(await apply("debut",h,{},m,"ok_enr"))$("ei").value=""};
+$("jb").onclick=async e=>{e.preventDefault();const m=$("jm"),n=$("jn").value.trim(),h=nh($("ji").value),r=$("jr").value;if(n.length<2)return show(m,"m_name",0);if(!OK.test(h))return show(m,"m_ig",0);if(r==="")return show(m,"m_req",0);await apply("job",h,{name:n,role:ROLES[r][0]},m,"ok_job")};
+$("vb").onclick=async e=>{e.preventDefault();const m=$("vm"),n=$("vn").value.trim(),h=n.toLowerCase().replace(/[\/\\.#?\[\]]/g,"").replace(/\s+/g,"-").slice(0,30);if(n.length<2||!h)return show(m,"m_name",0);if(await apply("variety",h,{name:n},m,"ok_var"))$("vn").value=""};
+async function status(type){const m=$("sm"),h=nh($("si").value);if(!OK.test(h))return show(m,"m_ig",0);try{const s=await getDoc(doc(db,"apps",type+"_"+h));if(!s.exists())return show(m,"m_nf",0);const st=s.data().status;show(m,st==="accepted"?"m_accd":st==="rejected"?"m_rej":"m_pend",st==="accepted")}catch(e){show(m,"m_err",0)}}
+$("sb1").onclick=()=>status("debut");$("sb2").onclick=()=>status("job");
+// ===== night: nominations + voting =====
+$("nb").onclick=async e=>{e.preventDefault();const m=$("nm"),c=nh($("nc").value),g=$("ng").value.trim(),s=$("ns").value.trim(),k=$("nk").value;if(!OK.test(c))return show(m,"m_ig",0);if(g.length<2||s.length<2||k==="")return show(m,"m_req",0);if(!$("nt").checked)return show(m,"m_acc",0);try{await addDoc(collection(db,"nominations"),{company:c,group:g,song:s,cat:k,status:"pending",votes:0,createdAt:serverTimestamp()});show(m,"ok_nom",1);$("ng").value=$("ns").value=""}catch(err){show(m,"m_err",0)}};
+$("cf_b").onclick=async e=>{e.preventDefault();const m=$("cf_m"),c=nh($("cf_c").value),g=$("cf_g").value.trim(),s=$("cf_s").value.trim();if(!OK.test(c))return show(m,"m_ig",0);if(g.length<2||s.length<2)return show(m,"m_req",0);if(!$("cf_t").checked)return show(m,"m_acc",0);try{await addDoc(collection(db,"nominations"),{company:c,group:g,song:s,cat:"mc",status:"pending",votes:0,createdAt:serverTimestamp()});show(m,"ok_cov",1);$("cf_g").value=$("cf_s").value=""}catch(err){show(m,"m_err",0)}};
+onSnapshot(query(collection(db,"nominations"),where("status","==","approved")),s=>{nomsC=[];s.forEach(d=>nomsC.push({id:d.id,...d.data()}));drawVote()});
+function drawVote(){const n=now();$("vnote").textContent=n<VOPEN?t("v_before"):n>VCLOSE?t("v_closed"):t("v_open");const by={};nomsC.forEach(x=>{(by[x.cat]=by[x.cat]||[]).push(x)});$("vlist").innerHTML=CATS.map((c,i)=>by[i]?`<h3 style="margin-top:12px">${c[L]}</h3>`+by[i].map(x=>`<button class="vb" data-id="${x.id}" data-c="${i}">🗳️ ${esc(x.group)} — <small>${esc(x.song)}</small> <small dir="ltr">(@${esc(x.company)})</small></button>`).join(""):"").join("")||`<p class="note">${t("v_none")}</p>`}
+$("vlist").onclick=async e=>{const b=e.target.closest(".vb");if(!b)return;const n=now();if(n<VOPEN||n>VCLOSE)return toast(t("m_vc"));if(!uid)return toast(t("m_err"));const c=b.dataset.c,vid=uid+"_"+c;try{if((await getDoc(doc(db,"votes",vid))).exists())return toast(t("m_voted"));const w=writeBatch(db);w.set(doc(db,"votes",vid),{cat:c,nom:b.dataset.id,uid,createdAt:serverTimestamp()});w.update(doc(db,"nominations",b.dataset.id),{votes:increment(1)});await w.commit();toast(t("m_vok"))}catch(err){toast(t("m_vfail"))}};
+// ===== gallery / site docs =====
+onSnapshot(query(collection(db,"gallery"),orderBy("createdAt","desc")),s=>{galC=[];s.forEach(d=>galC.push({id:d.id,...d.data()}));drawGal()});
+function drawGal(){$("gal").innerHTML=galC.map(x=>`<figure><img src="${esc(x.url)}" alt="" onerror="this.style.display='none'"><div>${esc(x.caption)}</div></figure>`).join("")||`<p class="note">${t("gal_none")}</p>`;$("agal").innerHTML=galC.map(x=>`<div class="row"><small>${esc(x.caption||x.url).slice(0,40)}</small><button class="bt no2" data-g="${x.id}">حذف</button></div>`).join("")}
+onSnapshot(doc(db,"site","gala"),s=>{galaTheme=s.exists()?s.data().theme:"";drawGala()},()=>{});
+function drawGala(){$("gtheme").innerHTML=galaTheme?`<b class="pink">${esc(galaTheme)}</b>`:t("gala_def")}
+onSnapshot(doc(db,"site","event"),s=>{evText=s.exists()?s.data().text:"";drawEv()},()=>{});
+function drawEv(){$("pev").textContent=evText||t("po_ev_def")}
+// ===== variety match =====
+onSnapshot(doc(db,"variety","current"),s=>{varM=s.exists()?s.data():null;drawVar()},()=>{});
+let gameC=null;onSnapshot(doc(db,"vgame","current"),s=>{gameC=s.exists()?s.data():null;drawVar()},()=>{});
+function gameTxt(){if(!gameC)return"";if(gameC.status==="lobby")return t("va_lobby");if(gameC.status==="done")return t("va_done");return t("va_live").replace("{s}",gameC.stage)}
+function drawVar(){const b=$("vnext");if(!varM||!varM.when)return b.innerHTML=`<p class="note">${t("va_none")}</p>`;const w=varM.when.toMillis(),d=w-now(),dt=new Intl.DateTimeFormat(lang,{dateStyle:"full",timeStyle:"short"}).format(new Date(w));let x="";if(d>0){const dd=Math.floor(d/864e5),hh=Math.floor(d%864e5/36e5);x=` · ${t("va_in")}${dd}d ${hh}h`}b.innerHTML=`<div class="ctr"><div class="big gold" style="font-size:20px">${esc(varM.a)} <span class="pink">VS</span> ${esc(varM.b)}</div><p class="note">${dt}${x}</p><p class="note pink">${gameTxt()}</p></div>`}
+// ===== MC battle =====
+onSnapshot(doc(db,"mc","current"),s=>{mc=s.exists()?s.data():null;drawMC()},()=>{});
+function drawMC(){const b=$("mcbox");if(!mc)return b.innerHTML=`<p class="note" style="font-size:14px;text-align:center">${t("mc_none")}</p>`;const end=mc.end.toMillis(),n=now(),open=n<end,A=mc.votesA||0,B=mc.votesB||0,tot=A+B||1;const side=(k,nm,so,im,v)=>`<div class="side"><img src="${esc(im)}" alt="" onerror="this.style.visibility='hidden'"><h3>${esc(nm)}</h3><p>${esc(so)}</p><div class="big">${v}</div><small>${Math.round(v*100/tot)}%</small>${open?`<br><button class="btn" style="margin-top:6px" data-p="${k}">${t("mc_vote")}</button>`:""}</div>`;const cd=Math.max(0,end-n),w=A===B?t("mc_tie"):(A>B?mc.aName:mc.bName);b.innerHTML=`<div class="vs">${side("A",mc.aName,mc.aSong,mc.aImg,A)}<div class="vsb">VS</div>${side("B",mc.bName,mc.bSong,mc.bImg,B)}</div><p id="mccd" class="ctr note" style="font-size:14px;text-align:center">${cdTxt(open,cd,w)}</p>`}
+function cdTxt(open,cd,w){return open?t("mc_end")+Math.floor(cd/36e5)+"h "+Math.floor(cd%36e5/6e4)+"m "+Math.floor(cd%6e4/1e3)+"s":t("mc_win")+" <b>"+esc(w)+"</b>"}
+function tickMC(){const e=$("mccd");if(!e||!mc)return;const end=mc.end.toMillis(),n=now(),A=mc.votesA||0,B=mc.votesB||0;if(n>=end&&!e.dataset.done){e.dataset.done=1;return drawMC()}if(n<end)e.innerHTML=cdTxt(1,end-n,"")}
+setInterval(()=>{tickMC();drawVar()},1000);
+$("mcbox").onclick=async e=>{const b=e.target.closest("[data-p]");if(!b||!mc||!uid)return;const k=b.dataset.p,vid=uid+"_"+mc.w;try{if((await getDoc(doc(db,"mcvotes",vid))).exists())return toast(t("m_mcv"));const w=writeBatch(db);w.set(doc(db,"mcvotes",vid),{w:mc.w,pick:k,uid,createdAt:serverTimestamp()});w.update(doc(db,"mc","current"),k==="A"?{votesA:increment(1)}:{votesB:increment(1)});await w.commit()}catch(err){toast(t("m_vfail"))}};
+// ===== members portal =====
+function welcome(){$("pwel").textContent=t("po_wel").replace("{h}",me)}
+function enter(h){me=h;$("plock").classList.add("hid");$("pin").classList.remove("hid");welcome();try{localStorage.setItem("me",h)}catch(e){}
+onSnapshot(query(collection(db,"members"),orderBy("joinedAt","desc"),limit(3)),s=>{const n=[];s.forEach(d=>n.push("@"+d.data().handle));$("pnew").textContent=n.length?t("po_new")+n.join(" ، "):""});
+onSnapshot(query(collection(db,"tasks"),orderBy("deadline")),s=>{tasks=[];s.forEach(d=>tasks.push({id:d.id,...d.data()}));drawTasks()})}
+function drawTasks(){const n=now(),late=[];$("tl").innerHTML=tasks.map(x=>{const left=x.deadline.toMillis()-n;let st;if(x.done)st=t("po_done");else if(left<=0){st=t("po_late");late.push(x.group)}else st=t("po_left")+Math.floor(left/36e5)+"h "+Math.floor(left%36e5/6e4)+"m";return `<div class="row"><div><b>${esc(x.group)}</b><br><small>${esc(x.title)}</small></div><div>${st}${x.done?"":` <button class="bt ok2" data-d="${x.id}">${t("po_btn")}</button>`}</div></div>`}).join("")||`<p class="note">${t("po_none")}</p>`;$("late").innerHTML=[...new Set(late)].map(g=>`<li>${esc(g)}</li>`).join("")||`<li>${t("po_late_none")}</li>`}
+setInterval(()=>{if(me)drawTasks()},30000);
+$("tl").onclick=async e=>{const b=e.target.closest("[data-d]");if(!b)return;try{await updateDoc(doc(db,"tasks",b.dataset.d),{done:true,doneAt:serverTimestamp()})}catch(err){toast(t("m_err"))}};
+$("pb").onclick=async()=>{const m=$("pm"),h=nh($("pi").value);if(!OK.test(h))return show(m,"m_ig",0);try{const s=await getDoc(doc(db,"members",h));s.exists()?enter(h):show(m,"m_nm",0)}catch(e){show(m,"m_err",0)}};
+try{const h=localStorage.getItem("me");if(h)getDoc(doc(db,"members",h)).then(s=>{if(s.exists())enter(h)})}catch(e){}
+$("rb").onclick=async()=>{const s=await getDocs(query(collection(db,"members"),where("kind","==","artist")));const a=[];s.forEach(d=>a.push(d.data().handle));if(a.length<2)return $("rr").textContent=t("po_raf_min");const w=a[Math.floor(Math.random()*a.length)];$("rr").innerHTML=t("po_raf_w")+" <b>@"+esc(w)+"</b><br>"+t("po_raf_r")};
+// ===== admin (Arabic only) =====
+$("ab").onclick=async()=>{const m=$("amsg");try{await signInWithEmailAndPassword(auth,$("ae").value.trim(),$("ap").value);$("ap").value=""}catch(e){m.textContent="الإيميل أو كلمة السر غير صحيحة.";m.className="msg err"}};
+$("alo").onclick=()=>signOut(auth);
+const out=(m,ok)=>{const e=$("aout");e.textContent=m;e.className="msg "+(ok?"ok":"err")};
+const TY={debut:"ترسيم",job:"توظيف",variety:"منوّعات"};
+function startAdmin(){
+unsubA.push(onSnapshot(collection(db,"apps"),s=>{const r=[];s.forEach(d=>{const x=d.data();r.push(`<div class="row"><div><b>${x.type==="variety"?esc(x.name):"@"+esc(x.handle)}</b> <small>${TY[x.type]}${x.type==="job"?": "+esc(x.role)+" — "+esc(x.name):""}</small><br><small>${{pending:"⏳ قيد المراجعة",accepted:"✅ تم القبول",rejected:"❌ لم يتم القبول"}[x.status]}</small></div><div><button class="bt ok2" data-a="${d.id}" data-s="accepted">قبول</button><button class="bt no2" data-a="${d.id}" data-s="rejected">رفض</button></div></div>`)});$("aapps").innerHTML=r.join("")||'<p class="note">لا توجد طلبات.</p>'},e=>out("تعذّر تحميل الطلبات. تأكدي من القواعد وإيميل المديرة.",0)));
+unsubA.push(onSnapshot(query(collection(db,"nominations"),where("status","==","pending")),s=>{const r=[];s.forEach(d=>{const x=d.data();r.push(`<div class="row"><div><b>${esc(x.group)}</b> — ${esc(x.song)}<br><small>${x.cat==="mc"?"AURORA MC":CATS[x.cat][0]} · @${esc(x.company)}</small></div><div><button class="bt ok2" data-n="${d.id}">اعتماد</button><button class="bt no2" data-nd="${d.id}">حذف</button></div></div>`)});$("anom").innerHTML=r.join("")||'<p class="note">لا توجد معلّقة.</p>'}));
+unsubA.push(onSnapshot(query(collection(db,"tasks"),orderBy("deadline")),s=>{const r=[];s.forEach(d=>r.push(`<div class="row"><small>${esc(d.data().group)}: ${esc(d.data().title)} ${d.data().done?"✅":""}</small><button class="bt no2" data-t="${d.id}">حذف</button></div>`));$("atasks").innerHTML=r.join("")}));
+unsubA.push(onSnapshot(query(collection(db,"vq"),orderBy("idx")),drawVQ))}
+document.addEventListener("click",async e=>{const x=e.target;if(!admin)return;try{
+if(x.dataset.a){const id=x.dataset.a,st=x.dataset.s,s=await getDoc(doc(db,"apps",id)),a=s.data(),w=writeBatch(db);w.update(doc(db,"apps",id),{status:st});if(a.type!=="variety"){if(st==="accepted")w.set(doc(db,"members",a.handle),{handle:a.handle,kind:a.type==="debut"?"artist":"staff",role:a.role||"",joinedAt:serverTimestamp()});else w.delete(doc(db,"members",a.handle))}await w.commit()}
+else if(x.dataset.n)await updateDoc(doc(db,"nominations",x.dataset.n),{status:"approved"});
+else if(x.dataset.nd)await deleteDoc(doc(db,"nominations",x.dataset.nd));
+else if(x.dataset.t)await deleteDoc(doc(db,"tasks",x.dataset.t));
+else if(x.dataset.vq)await deleteDoc(doc(db,"vq",x.dataset.vq));
+else if(x.dataset.g)await deleteDoc(doc(db,"gallery",x.dataset.g))}catch(err){out("تعذّر تنفيذ العملية.",0)}});
+$("tb").onclick=async()=>{const g=$("tg").value.trim(),k=$("tt").value.trim(),h=+$("th").value;if(!g||!k||!(h>0))return out("عبّي كل الحقول.",0);try{await addDoc(collection(db,"tasks"),{group:g,title:k,deadline:Timestamp.fromMillis(now()+h*36e5),done:false});$("tg").value=$("tt").value="";out("تم تنزيل المهمة.",1)}catch(e){out("تعذّر الحفظ.",0)}};
+$("gb").onclick=async()=>{const u=$("g1").value.trim();if(!/^https?:\/\//.test(u))return out("حطي رابط صورة يبدأ بـ https",0);try{await addDoc(collection(db,"gallery"),{url:u,caption:$("g2").value.trim(),createdAt:serverTimestamp()});$("g1").value=$("g2").value="";out("تمت الإضافة.",1)}catch(e){out("تعذّر الحفظ.",0)}};
+$("mb").onclick=async()=>{const v=$("m7").value;if(!$("m1").value.trim()||!$("m4").value.trim()||!v)return out("عبّي أسماء الفرقتين ونهاية التصويت.",0);const end=new Date(v);if(!(end>new Date()))return out("نهاية التصويت لازم تكون بالمستقبل.",0);try{await setDoc(doc(db,"mc","current"),{aName:$("m1").value.trim(),aSong:$("m2").value.trim(),aImg:$("m3").value.trim(),bName:$("m4").value.trim(),bSong:$("m5").value.trim(),bImg:$("m6").value.trim(),w:String(now()),start:Timestamp.fromMillis(now()-6e4),end:Timestamp.fromDate(end),votesA:0,votesB:0});out("بدأت المواجهة.",1)}catch(e){out("تعذّر الحفظ.",0)}};
+$("s1b").onclick=async()=>{try{await setDoc(doc(db,"site","gala"),{theme:$("s1").value.trim()});out("تم حفظ الثيم.",1)}catch(e){out("تعذّر الحفظ. تأكدي من تحديث القواعد.",0)}};
+$("s2b").onclick=async()=>{try{await setDoc(doc(db,"site","event"),{text:$("s2").value.trim()});out("تم حفظ الفعالية.",1)}catch(e){out("تعذّر الحفظ. تأكدي من تحديث القواعد.",0)}};
+$("vbt").onclick=async()=>{const a=$("v1").value.trim(),b=$("v2").value.trim(),v=$("v3").value;if(!a||!b||!v)return out("عبّي الشركتين والموعد.",0);try{await setDoc(doc(db,"variety","current"),{a,b,when:Timestamp.fromDate(new Date(v))});out("تم حفظ الموعد.",1)}catch(e){out("تعذّر الحفظ. تأكدي من تحديث القواعد.",0)}};
+$("vdel").onclick=async()=>{try{await deleteDoc(doc(db,"variety","current"));out("تم مسح الموعد.",1)}catch(e){out("تعذّر المسح.",0)}};
+// ===== variety challenges builder (admin) =====
+let qx=null,qy=null;
+function qshow(){const k=$("q_type").value;$("qw_side").classList.toggle("hid",k==="3");$("qw_round").classList.toggle("hid",k!=="3");$("qw_img").classList.toggle("hid",k==="2");$("qw_txt").classList.toggle("hid",k!=="2");$("qw_opts").classList.toggle("hid",k==="3");$("qw_img2").classList.toggle("hid",k!=="3")}
+$("q_type").onchange=qshow;qshow();
+const imgSrc=u=>/^https?:\/\//.test(u)||u.startsWith("/")?u:"./"+u;
+$("q_img2").oninput=()=>{const u=$("q_img2").value.trim(),i=$("q_pi");qx=qy=null;$("q_dot").style.display="none";if(u.length>3){i.src=imgSrc(u);i.style.display="block"}else i.style.display="none"};
+$("q_pi").onclick=e=>{const r=e.target.getBoundingClientRect();qx=Math.round((e.clientX-r.left)*1000/r.width)/10;qy=Math.round((e.clientY-r.top)*1000/r.height)/10;const d=$("q_dot");d.style.left=qx+"%";d.style.top=qy+"%";d.style.display="block"};
+$("q_b").onclick=async()=>{const k=+$("q_type").value,d={stage:k,idx:now()};
+if(k<3){const o=[$("q_o1").value.trim(),$("q_o2").value.trim(),$("q_o3").value.trim()];if(o.some(x=>!x))return out("اكتبي الخيارات الثلاثة.",0);d.side=$("q_side").value;d.opts=o;d.ok=+$("q_ok").value-1;
+if(k===1){d.img=$("q_img").value.trim();if(d.img.length<4)return out("حطي صورة العضو.",0)}else{d.text=$("q_txt").value.trim();if(d.text.length<3)return out("اكتبي كلمات الأغنية.",0)}}
+else{d.round=+$("q_round").value;d.img=$("q_img").value.trim();d.img2=$("q_img2").value.trim();if(d.img.length<4||d.img2.length<4)return out("حطي الصورتين.",0);if(qx===null)return out("اضغطي على مكان الاختلاف بالصورة الثانية.",0);if(!(d.round>=1&&d.round<=5))return out("رقم الجولة من 1 إلى 5.",0);d.x=qx;d.y=qy}
+try{await addDoc(collection(db,"vq"),d);out("تمت إضافة السؤال.",1);["q_o1","q_o2","q_o3","q_txt","q_img"].forEach(i=>$(i).value="")}catch(e){out("تعذّر الحفظ. تأكدي من تحديث القواعد.",0)}};
+function drawVQ(s){const c={},r=[];s.forEach(d=>{const x=d.data(),key=x.stage+(x.side||"");c[key]=(c[key]||0)+1;r.push(`<div class="row"><small>تحدي ${x.stage}${x.side?" · "+x.side:""}${x.stage===3?" · جولة "+x.round:""}: ${esc(x.text||x.img||"").slice(0,28)}</small><button class="bt no2" data-vq="${d.id}">حذف</button></div>`)});$("q_list").innerHTML=`<p class="note">التحدي 1: A ${c["1A"]||0}/6 · B ${c["1B"]||0}/6<br>التحدي 2: A ${c["2A"]||0}/6 · B ${c["2B"]||0}/6<br>التحدي 3: ${c["3"]||0}/5 جولات</p>`+r.join("")}
+const gm=async(d,m)=>{try{await setDoc(doc(db,"vgame","current"),d,{merge:true});out(m,1)}catch(e){out("تعذّر. تأكدي من تحديث القواعد.",0)}};
+$("g_new").onclick=()=>gm({m:String(now()),status:"lobby",stage:0,round:0,roundStart:null},"مباراة جديدة جاهزة (اللوبي).");
+$("g_s1").onclick=()=>gm({status:"live",stage:1},"بدأ التحدي 1.");$("g_s2").onclick=()=>gm({status:"live",stage:2},"بدأ التحدي 2.");
+$("g_rb").onclick=()=>gm({status:"live",stage:3,round:+$("g_round").value,roundStart:serverTimestamp()},"بدأت الجولة "+$("g_round").value+".");
+$("g_end").onclick=()=>gm({status:"done"},"انتهت المباراة.");
+// ===== start =====
+let sv="ar";try{sv=localStorage.getItem("lang")||"ar"}catch(e){}
+setLang(LI[sv]!==undefined?sv:"ar");route();
+</script></body></html>
